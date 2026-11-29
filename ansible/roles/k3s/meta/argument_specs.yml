@@ -1,0 +1,50 @@
+---
+argument_specs:
+  main:
+    short_description: Install a k3s server or agent node
+    options:
+      k3s_version:
+        type: str
+        required: true
+        description:
+          - k3s release to install, see U(https://github.com/k3s-io/k3s/releases).
+          - Changing it upgrades the node on the next run.
+      k3s_node_role:
+        type: str
+        required: true
+        choices:
+          - server
+          - agent
+        description: Role of the node in the cluster.
+      k3s_node_ip:
+        type: str
+        required: true
+        description: Private IP the node uses for cluster traffic.
+      k3s_node_taints:
+        type: list
+        elements: str
+        description:
+          - Taints of the node, for example C(key=value:NoSchedule).
+          - k3s applies them only when the node registers, later changes need kubectl.
+      k3s_tls_san:
+        type: list
+        elements: str
+        description: Server only. Additional names or IPs in the API certificate, for example the floating IP.
+      k3s_disable:
+        type: list
+        elements: str
+        description: Server only. Packaged components that are not deployed.
+      k3s_api_address:
+        type: str
+        description: Server only. Address of the API written into the kubeconfig.
+      k3s_kubeconfig_host:
+        type: str
+        description:
+          - Server only. Inventory hostname that receives the kubeconfig, by default the control node.
+          - The file is written as the SSH user, without privilege escalation.
+      k3s_kubeconfig_dest:
+        type: str
+        description: Server only. Path of the kubeconfig on that host. Its folder is created when missing and set to mode 0700.
+      k3s_server_host:
+        type: str
+        description: Agent only. Inventory hostname of the server to join. Required for agents.

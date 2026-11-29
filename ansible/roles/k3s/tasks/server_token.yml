@@ -1,0 +1,13 @@
+---
+
+# force: false keeps an existing token, so later runs change nothing.
+- name: server_token | Ensure agent token is present
+  ansible.builtin.copy:
+    content: "{{ lookup('ansible.builtin.password', '/dev/null', length=64, chars=['ascii_letters', 'digits']) }}"
+    dest: "{{ __k3s_server_agent_token_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  no_log: true
+  notify: Restart k3s

@@ -1,0 +1,31 @@
+{{ ansible_managed | comment }}
+node-ip: {{ k3s_node_ip }}
+protect-kernel-defaults: true
+{% if k3s_node_taints | length > 0 %}
+node-taint:
+{% for taint in k3s_node_taints %}
+  - {{ taint }}
+{% endfor %}
+{% endif %}
+{% if k3s_node_role == 'server' %}
+write-kubeconfig-mode: "0600"
+cluster-init: true
+secrets-encryption: true
+secrets-encryption-provider: secretbox
+agent-token-file: {{ __k3s_server_agent_token_file }}
+{% if k3s_tls_san | length > 0 %}
+tls-san:
+{% for san in k3s_tls_san %}
+  - {{ san }}
+{% endfor %}
+{% endif %}
+{% if k3s_disable | length > 0 %}
+disable:
+{% for component in k3s_disable %}
+  - {{ component }}
+{% endfor %}
+{% endif %}
+{% else %}
+server: https://{{ hostvars[k3s_server_host]['k3s_node_ip'] }}:6443
+token-file: {{ __k3s_agent_token_file }}
+{% endif %}

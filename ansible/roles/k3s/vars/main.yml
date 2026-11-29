@@ -1,0 +1,20 @@
+---
+__k3s_service_names:
+  server: k3s
+  agent: k3s-agent
+
+__k3s_release_url: "https://github.com/k3s-io/k3s/releases/download/{{ k3s_version | urlencode }}"
+__k3s_binary_url: "{{ __k3s_release_url }}/k3s"
+__k3s_checksums_url: "{{ __k3s_release_url }}/sha256sum-amd64.txt"
+
+__k3s_binary: /usr/local/bin/k3s
+__k3s_config_dir: /etc/rancher/k3s
+__k3s_sysctl_file: /etc/sysctl.d/90-kubelet.conf
+__k3s_server_kubeconfig: /etc/rancher/k3s/k3s.yaml
+
+__k3s_server_agent_token_file: /etc/rancher/k3s/agent-token
+__k3s_agent_token_file: /etc/rancher/k3s/token
+
+# k3s writes the agent token here with the hash of the cluster CA,
+# so an agent that joins with it verifies the server first.
+__k3s_server_join_token_file: /var/lib/rancher/k3s/server/agent-token

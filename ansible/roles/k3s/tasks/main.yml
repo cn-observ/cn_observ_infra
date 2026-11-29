@@ -1,0 +1,65 @@
+---
+
+- name: Ensure kernel parameters are present
+  ansible.builtin.template:
+    src: 90-kubelet.conf.j2
+    dest: "{{ __k3s_sysctl_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Apply kernel parameters
+    - Restart k3s
+
+- name: Ensure config directory is present
+  ansible.builtin.file:
+    path: "{{ __k3s_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Include token tasks for the node role
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/{{ k3s_node_role }}_token.yml"
+
+- name: Ensure config is present
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: "{{ __k3s_config_dir }}/config.yaml"
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true
+  notify: Restart k3s
+
+- name: Ensure k3s binary is present
+  ansible.builtin.get_url:
+    url: "{{ __k3s_binary_url }}"
+    checksum: "sha256:{{ __k3s_checksums_url }}"
+    dest: "{{ __k3s_binary }}"
+    owner: root
+    group: root
+    mode: "0755"
+  notify: Restart k3s
+
+- name: Ensure systemd unit is present
+  ansible.builtin.template:
+    src: k3s.service.j2
+    dest: "/etc/systemd/system/{{ __k3s_service_names[k3s_node_role] }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart k3s
+
+- name: Apply pending restarts
+  ansible.builtin.meta: flush_handlers
+
+- name: Ensure k3s service is running
+  ansible.builtin.systemd_service:
+    name: "{{ __k3s_service_names[k3s_node_role] }}"
+    state: started
+    enabled: true
+
+- name: Include kubeconfig tasks
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/kubeconfig.yml"
+  when: k3s_node_role == 'server'

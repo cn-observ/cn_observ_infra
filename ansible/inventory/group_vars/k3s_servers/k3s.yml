@@ -1,0 +1,10 @@
+---
+k3s_node_role: server
+
+# Keep workloads on the agents, the server only runs k3s and its packaged components.
+k3s_node_taints:
+  - "node-role.kubernetes.io/control-plane=true:NoSchedule"
+
+# kubectl runs on the bastion, which reaches the API on the private IP of the server.
+k3s_kubeconfig_host: "{{ groups['bastions'][0] }}"
+k3s_kubeconfig_dest: "~/.kube/config"

@@ -1,0 +1,25 @@
+---
+# Inputs are documented in meta/argument_specs.yml. Commented out inputs are required.
+
+# k3s_version: "v1.37.2+k3s1"
+
+# k3s_node_role: server
+
+# k3s_node_ip: 10.0.0.10
+
+k3s_node_taints: []
+
+k3s_tls_san: []
+
+k3s_disable:
+  - traefik
+  - servicelb
+
+k3s_api_address: "{{ k3s_node_ip }}"
+
+k3s_kubeconfig_host: localhost
+
+k3s_kubeconfig_dest: "{{ playbook_dir }}/kubeconfig"
+
+# Required for agents.
+# k3s_server_host: k3s-cp
