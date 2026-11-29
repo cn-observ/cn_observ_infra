@@ -1,0 +1,11 @@
+---
+
+- name: Ensure Argo CD manifest is present
+  ansible.builtin.template:
+    src: argocd.yaml.j2
+    dest: "{{ __gitops_manifest_dir }}/argocd.yaml"
+    owner: root
+    group: root
+    mode: "0600"
+    # No backup, k3s would treat a copy in this folder as another manifest.
+    backup: false

@@ -1,0 +1,6 @@
+---
+__gitops_chart_repo: https://argoproj.github.io/argo-helm
+__gitops_namespace: argocd
+
+# k3s installs every manifest in this folder. Deleting a file does not remove its resources.
+__gitops_manifest_dir: /var/lib/rancher/k3s/server/manifests

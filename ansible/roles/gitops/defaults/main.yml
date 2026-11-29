@@ -1,0 +1,19 @@
+---
+# Inputs are documented in meta/argument_specs.yml. Commented out inputs are required.
+
+gitops_argocd_chart_version: "10.20.0"
+
+gitops_argocd_values:
+  dex:
+    enabled: false
+  server:
+    service:
+      type: ClusterIP
+
+gitops_argocd_apps_chart_version: "2.0.10"
+
+# gitops_repo_url: https://github.com/example/gitops.git
+
+gitops_repo_revision: main
+
+gitops_repo_path: argocd/applications

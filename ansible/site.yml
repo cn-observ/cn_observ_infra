@@ -23,6 +23,7 @@
   roles:
     - role: automatic_updates
     - role: k3s
+    - role: gitops
 
 - name: Install k3s agents
   hosts: k3s_agents

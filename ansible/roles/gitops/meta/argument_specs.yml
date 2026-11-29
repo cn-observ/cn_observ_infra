@@ -1,0 +1,28 @@
+---
+argument_specs:
+  main:
+    short_description: Hand a k3s cluster over to Argo CD
+    options:
+      gitops_argocd_chart_version:
+        type: str
+        description:
+          - Version of the argo-cd Helm chart, see U(https://github.com/argoproj/argo-helm/releases).
+          - Changing it upgrades Argo CD on the next run.
+      gitops_argocd_values:
+        type: dict
+        description:
+          - Values for the argo-cd Helm chart.
+          - By default single sign-on is disabled and the UI is only reachable over a port forward.
+      gitops_argocd_apps_chart_version:
+        type: str
+        description: Version of the argocd-apps Helm chart that creates the root Application.
+      gitops_repo_url:
+        type: str
+        required: true
+        description: Git repository Argo CD deploys from.
+      gitops_repo_revision:
+        type: str
+        description: Branch, tag or commit of the repository.
+      gitops_repo_path:
+        type: str
+        description: Folder in the repository with the Application manifests, searched recursively.

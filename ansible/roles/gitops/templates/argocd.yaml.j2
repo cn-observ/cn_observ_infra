@@ -1,0 +1,44 @@
+{{ ansible_managed | comment }}
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: argocd
+  namespace: kube-system
+spec:
+  repo: {{ __gitops_chart_repo }}
+  chart: argo-cd
+  version: "{{ gitops_argocd_chart_version }}"
+  targetNamespace: {{ __gitops_namespace }}
+  createNamespace: true
+  valuesContent: |-
+    {{ gitops_argocd_values | to_nice_yaml(indent=2) | indent(4) }}
+---
+# Retried until the Application CRD from the chart above exists.
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: argocd-apps
+  namespace: kube-system
+spec:
+  repo: {{ __gitops_chart_repo }}
+  chart: argocd-apps
+  version: "{{ gitops_argocd_apps_chart_version }}"
+  targetNamespace: {{ __gitops_namespace }}
+  valuesContent: |-
+    applications:
+      root:
+        namespace: {{ __gitops_namespace }}
+        project: default
+        source:
+          repoURL: {{ gitops_repo_url }}
+          targetRevision: {{ gitops_repo_revision }}
+          path: {{ gitops_repo_path }}
+          directory:
+            recurse: true
+        destination:
+          server: https://kubernetes.default.svc
+          namespace: {{ __gitops_namespace }}
+        syncPolicy:
+          automated:
+            prune: true
+            selfHeal: true

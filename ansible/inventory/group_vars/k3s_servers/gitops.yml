@@ -1,0 +1,16 @@
+---
+gitops_repo_url: https://github.com/wmaurin/cn_observ_gitops.git
+
+# Replaces the default of the role as a whole, so dex and server are repeated here.
+gitops_argocd_values:
+  dex:
+    enabled: false
+  server:
+    # Reached through an SSH tunnel over the bastion.
+    service:
+      type: NodePort
+      nodePortHttps: 30443
+  configs:
+    params:
+      # No login, everyone who reaches the UI or API is admin. That includes every pod in the cluster.
+      server.disable.auth: "true"
