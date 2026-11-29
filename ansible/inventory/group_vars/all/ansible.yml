@@ -1,0 +1,3 @@
+---
+# Trust the host key of a new VM on first contact, refuse changed keys afterwards.
+ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
