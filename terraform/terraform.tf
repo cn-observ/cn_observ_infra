@@ -8,3 +8,7 @@ terraform {
     }
   }
 }
+
+provider "openstack" {
+  cloud = var.cloud
+}

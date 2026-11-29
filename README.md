@@ -13,16 +13,12 @@ k3s cluster IaC on OpenStack.
 
 For this demo Terraform runs on and is managed from one host. Run all commands from the repository root.
 
-Select the cloud from `clouds.yaml` for the OpenStack CLI and Terraform in this shell.
-
-```bash
-export OS_CLOUD=<cloud>
-```
+Terraform uses the cloud `engines` from `clouds.yaml`. For another cloud set `cloud` in `terraform/terraform.tfvars`.
 
 Reserve the public IP of the bastion once.
 
 ```bash
-openstack floating ip create --description cn-observ-bastion public
+openstack --os-cloud engines floating ip create --description cn-observ-bastion public
 ```
 
 Set up and fill in `terraform/terraform.tfvars`

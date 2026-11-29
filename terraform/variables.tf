@@ -1,5 +1,11 @@
 # General
 
+variable "cloud" {
+  description = "Name of the cloud in clouds.yaml."
+  type        = string
+  default     = "engines"
+}
+
 variable "name_prefix" {
   description = "Prefix for all resource names."
   type        = string
