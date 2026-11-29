@@ -1,0 +1,8 @@
+bastion_floating_ip = "x"
+dns_nameservers     = ["x"]
+bastion_ssh_cidrs = ["x"]
+
+ssh_public_keys = [
+  "x",
+  "x",
+]
