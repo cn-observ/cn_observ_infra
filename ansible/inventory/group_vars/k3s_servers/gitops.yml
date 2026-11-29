@@ -1,5 +1,5 @@
 ---
-gitops_repo_url: https://github.com/wmaurin/cn_observ_gitops.git
+gitops_repo_url: https://github.com/cn-observ/cn_observ_gitops.git
 
 # Replaces the default of the role as a whole, so dex and server are repeated here.
 gitops_argocd_values:
