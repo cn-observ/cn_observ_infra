@@ -1,0 +1,12 @@
+---
+argument_specs:
+  main:
+    short_description: Install kubectl
+    options:
+      kubectl_version:
+        type: str
+        required: true
+        description:
+          - Kubernetes release of kubectl, see U(https://kubernetes.io/releases/).
+          - Keep it within one minor version of the cluster.
+          - Changing it replaces the binary on the next run.

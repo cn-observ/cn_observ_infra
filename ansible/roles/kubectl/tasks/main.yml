@@ -1,0 +1,10 @@
+---
+
+- name: Ensure kubectl binary is present
+  ansible.builtin.get_url:
+    url: "{{ __kubectl_binary_url }}"
+    checksum: "sha256:{{ __kubectl_checksum_url }}"
+    dest: "{{ __kubectl_binary }}"
+    owner: root
+    group: root
+    mode: "0755"

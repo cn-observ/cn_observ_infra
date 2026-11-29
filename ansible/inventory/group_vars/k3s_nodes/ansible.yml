@@ -1,0 +1,7 @@
+---
+# The nodes are only reachable through the first bastion.
+# ProxyCommand instead of ProxyJump, because ProxyJump does not pass options such as accept-new on to the jump host.
+ansible_ssh_common_args: >-
+  -o StrictHostKeyChecking=accept-new
+  -o ProxyCommand="ssh -o StrictHostKeyChecking=accept-new -W %h:%p -q
+  {{ ansible_user }}@{{ hostvars[groups['bastions'][0]]['ansible_host'] }}"

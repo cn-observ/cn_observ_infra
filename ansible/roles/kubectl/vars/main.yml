@@ -1,0 +1,5 @@
+---
+# See https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+__kubectl_binary_url: "https://dl.k8s.io/release/{{ kubectl_version | urlencode }}/bin/linux/amd64/kubectl"
+__kubectl_checksum_url: "{{ __kubectl_binary_url }}.sha256"
+__kubectl_binary: /usr/local/bin/kubectl
